@@ -5,6 +5,15 @@ import '../../domain/activity/activity_models.dart';
 import '../../domain/scoring/xp_engine.dart';
 import '../evaluation/evaluation_pipeline.dart';
 import '../evaluation/fake_evaluation_adapters.dart';
+import '../storage/activity_local_repository.dart';
+
+final activityRepositoryProvider = Provider<ActivityLocalRepository>((ref) {
+  return InMemoryActivityLocalRepository();
+});
+
+final recentActivitiesProvider = StreamProvider<List<ActivityResult>>((ref) {
+  return ref.watch(activityRepositoryProvider).watchRecent();
+});
 
 final activityControllerProvider =
     StateNotifierProvider<ActivityController, AsyncValue<ActivityResult?>>((ref) {
@@ -15,21 +24,34 @@ final activityControllerProvider =
         similarityRepository: const FakeSimilarityRepository(),
         xpEngine: const XpEngine(),
       );
-      return ActivityController(pipeline);
+      return ActivityController(
+        pipeline: pipeline,
+        repository: ref.watch(activityRepositoryProvider),
+      );
     });
 
 class ActivityController extends StateNotifier<AsyncValue<ActivityResult?>> {
-  ActivityController(this._pipeline) : super(const AsyncData(null));
+  ActivityController({
+    required EvaluationPipeline pipeline,
+    required ActivityLocalRepository repository,
+  }) : _pipeline = pipeline,
+       _repository = repository,
+       super(const AsyncData(null));
 
   final EvaluationPipeline _pipeline;
+  final ActivityLocalRepository _repository;
 
   Future<void> submit(String text) async {
     if (text.trim().isEmpty) {
       return;
     }
     state = const AsyncLoading();
-    state = await AsyncValue.guard(
+    final result = await AsyncValue.guard(
       () => _pipeline.evaluate(text: text, profile: ProfileSnapshot.initial()),
     );
+    if (result.hasValue && result.value != null) {
+      await _repository.saveResult(result.value!);
+    }
+    state = result;
   }
 }
