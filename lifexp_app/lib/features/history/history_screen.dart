@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/app_tab_scaffold.dart';
 import '../activity/activity_controller.dart';
 
 class HistoryScreen extends ConsumerWidget {
@@ -10,8 +11,9 @@ class HistoryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final activities = ref.watch(recentActivitiesProvider).valueOrNull ?? const [];
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Activity History')),
+    return AppTabScaffold(
+      title: 'Activity History',
+      selectedIndex: 2,
       body:
           activities.isEmpty
               ? const Center(child: Text('Logged activities appear here'))

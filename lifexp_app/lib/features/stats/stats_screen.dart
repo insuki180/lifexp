@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 
+import '../../app/app_tab_scaffold.dart';
 import '../../domain/activity/activity_models.dart';
 import '../activity/activity_controller.dart';
 
@@ -20,8 +21,9 @@ class StatsScreen extends ConsumerWidget {
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Stats & Skills')),
+    return AppTabScaffold(
+      title: 'Stats & Skills',
+      selectedIndex: 1,
       body:
           activities.isEmpty
               ? const Center(child: Text('Skill growth appears here'))

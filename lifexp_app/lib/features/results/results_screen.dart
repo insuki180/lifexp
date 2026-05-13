@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../activity/activity_controller.dart';
 
@@ -54,6 +55,16 @@ class ResultsScreen extends ConsumerWidget {
                             '${entry.key.name}: +${entry.value.toStringAsFixed(1)}',
                           ),
                         ),
+                    const SizedBox(height: 24),
+                    FilledButton(
+                      onPressed: () => context.go('/'),
+                      child: const Text('Home'),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(
+                      onPressed: () => context.go('/history'),
+                      child: const Text('View History'),
+                    ),
                   ],
                 ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/app_tab_scaffold.dart';
 import '../activity/activity_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -12,8 +13,9 @@ class HomeScreen extends ConsumerWidget {
     final activities = ref.watch(recentActivitiesProvider).valueOrNull ?? const [];
     final totalXp = activities.fold<int>(0, (sum, item) => sum + item.xpAwarded);
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('LifeXP')),
+    return AppTabScaffold(
+      title: 'LifeXP',
+      selectedIndex: 0,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -30,22 +32,6 @@ class HomeScreen extends ConsumerWidget {
             onPressed: () => context.go('/add'),
             child: const Text('Log Activity'),
           ),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: 0,
-        onDestinationSelected: (index) {
-          switch (index) {
-            case 1:
-              context.go('/stats');
-            case 2:
-              context.go('/history');
-          }
-        },
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.dashboard), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.insights), label: 'Stats'),
-          NavigationDestination(icon: Icon(Icons.history), label: 'History'),
         ],
       ),
     );
