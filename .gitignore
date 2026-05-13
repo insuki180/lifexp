@@ -1,0 +1,13 @@
+.superpowers/
+.worktrees/
+.env
+.env.*
+*.log
+
+lifexp_app/.dart_tool/
+lifexp_app/.flutter-plugins
+lifexp_app/.flutter-plugins-dependencies
+lifexp_app/build/
+lifexp_app/coverage/
+lifexp_app/android/app/*.jks
+lifexp_app/android/key.properties
