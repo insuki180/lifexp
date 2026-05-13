@@ -41,6 +41,6 @@ create table if not exists stats (
   primary key (user_id, stat_key)
 );
 
-create index if not exists activities_embedding_idx
-on activities using ivfflat (embedding vector_cosine_ops)
-with (lists = 100);
+-- gemini-embedding-001 returns 3072 dimensions. pgvector's ivfflat index
+-- limit is lower than that, so MVP stores vectors first and can add a
+-- reduced-dimension index later if needed.
