@@ -9,7 +9,7 @@ create table if not exists activities (
   id uuid primary key,
   user_id uuid references users(id),
   text text not null,
-  embedding vector(768),
+  embedding vector(3072),
   novelty_score double precision not null,
   similarity_score double precision not null,
   semantic_cluster text not null,

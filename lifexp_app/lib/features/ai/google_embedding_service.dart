@@ -9,7 +9,7 @@ class GoogleEmbeddingService implements EmbeddingService {
   GoogleEmbeddingService({
     required this.apiKey,
     http.Client? client,
-    this.model = 'text-embedding-004',
+    this.model = 'gemini-embedding-001',
   }) : _client = client ?? http.Client();
 
   final String apiKey;
