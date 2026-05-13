@@ -62,17 +62,14 @@ const ActivityRecordSchema = CollectionSchema(
       name: r'syncStatus',
       type: IsarType.string,
     ),
-    r'text': PropertySchema(
-      id: 9,
-      name: r'text',
-      type: IsarType.string,
-    ),
+    r'text': PropertySchema(id: 9, name: r'text', type: IsarType.string),
     r'xpAwarded': PropertySchema(
       id: 10,
       name: r'xpAwarded',
       type: IsarType.long,
-    )
+    ),
   },
+
   estimateSize: _activityRecordEstimateSize,
   serialize: _activityRecordSerialize,
   deserialize: _activityRecordDeserialize,
@@ -89,16 +86,17 @@ const ActivityRecordSchema = CollectionSchema(
           name: r'activityId',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _activityRecordGetId,
   getLinks: _activityRecordGetLinks,
   attach: _activityRecordAttach,
-  version: '3.1.0+1',
+  version: '3.3.2',
 );
 
 int _activityRecordEstimateSize(
@@ -201,7 +199,10 @@ List<IsarLinkBase<dynamic>> _activityRecordGetLinks(ActivityRecord object) {
 }
 
 void _activityRecordAttach(
-    IsarCollection<dynamic> col, Id id, ActivityRecord object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  ActivityRecord object,
+) {
   object.id = id;
 }
 
@@ -223,7 +224,8 @@ extension ActivityRecordByIndex on IsarCollection<ActivityRecord> {
   }
 
   Future<List<ActivityRecord?>> getAllByActivityId(
-      List<String> activityIdValues) {
+    List<String> activityIdValues,
+  ) {
     final values = activityIdValues.map((e) => [e]).toList();
     return getAllByIndex(r'activityId', values);
   }
@@ -255,8 +257,10 @@ extension ActivityRecordByIndex on IsarCollection<ActivityRecord> {
     return putAllByIndex(r'activityId', objects);
   }
 
-  List<Id> putAllByActivityIdSync(List<ActivityRecord> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByActivityIdSync(
+    List<ActivityRecord> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'activityId', objects, saveLinks: saveLinks);
   }
 }
@@ -273,17 +277,16 @@ extension ActivityRecordQueryWhereSort
 extension ActivityRecordQueryWhere
     on QueryBuilder<ActivityRecord, ActivityRecord, QWhereClause> {
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause> idEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -306,8 +309,9 @@ extension ActivityRecordQueryWhere
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause> idGreaterThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -316,8 +320,9 @@ extension ActivityRecordQueryWhere
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause> idLessThan(
-      Id id,
-      {bool include = false}) {
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -332,56 +337,65 @@ extension ActivityRecordQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause>
-      activityIdEqualTo(String activityId) {
+  activityIdEqualTo(String activityId) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'activityId',
-        value: [activityId],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'activityId', value: [activityId]),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterWhereClause>
-      activityIdNotEqualTo(String activityId) {
+  activityIdNotEqualTo(String activityId) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'activityId',
-              lower: [],
-              upper: [activityId],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'activityId',
-              lower: [activityId],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'activityId',
+                lower: [],
+                upper: [activityId],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'activityId',
+                lower: [activityId],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'activityId',
-              lower: [activityId],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'activityId',
-              lower: [],
-              upper: [activityId],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'activityId',
+                lower: [activityId],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'activityId',
+                lower: [],
+                upper: [activityId],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -390,53 +404,56 @@ extension ActivityRecordQueryWhere
 extension ActivityRecordQueryFilter
     on QueryBuilder<ActivityRecord, ActivityRecord, QFilterCondition> {
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  activityIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdLessThan(
+  activityIdGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdBetween(
+  activityIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  activityIdBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -444,191 +461,195 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'activityId',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'activityId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  activityIdStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  activityIdEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdContains(String value, {bool caseSensitive = true}) {
+  activityIdContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'activityId',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'activityId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdMatches(String pattern, {bool caseSensitive = true}) {
+  activityIdMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'activityId',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'activityId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdIsEmpty() {
+  activityIdIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'activityId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'activityId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      activityIdIsNotEmpty() {
+  activityIdIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'activityId',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'activityId', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      createdAtEqualTo(DateTime value) {
+  createdAtEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'createdAt', value: value),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      createdAtGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      createdAtLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  createdAtLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'createdAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'createdAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      createdAtBetween(
+  createdAtBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'createdAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'createdAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  embeddingHashEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashLessThan(
+  embeddingHashGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashBetween(
+  embeddingHashLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  embeddingHashBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -636,135 +657,140 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'embeddingHash',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'embeddingHash',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  embeddingHashStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  embeddingHashEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashContains(String value, {bool caseSensitive = true}) {
+  embeddingHashContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'embeddingHash',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'embeddingHash',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashMatches(String pattern, {bool caseSensitive = true}) {
+  embeddingHashMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'embeddingHash',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'embeddingHash',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashIsEmpty() {
+  embeddingHashIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'embeddingHash',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'embeddingHash', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      embeddingHashIsNotEmpty() {
+  embeddingHashIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'embeddingHash',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'embeddingHash', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  evaluationStatusEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusLessThan(
+  evaluationStatusGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusBetween(
+  evaluationStatusLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  evaluationStatusBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -772,135 +798,140 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'evaluationStatus',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'evaluationStatus',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  evaluationStatusStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  evaluationStatusEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusContains(String value, {bool caseSensitive = true}) {
+  evaluationStatusContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'evaluationStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'evaluationStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusMatches(String pattern, {bool caseSensitive = true}) {
+  evaluationStatusMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'evaluationStatus',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'evaluationStatus',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusIsEmpty() {
+  evaluationStatusIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'evaluationStatus',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'evaluationStatus', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      evaluationStatusIsNotEmpty() {
+  evaluationStatusIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'evaluationStatus',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'evaluationStatus', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  explanationEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationLessThan(
+  explanationGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationBetween(
+  explanationLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  explanationBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -908,122 +939,122 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'explanation',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'explanation',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  explanationStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  explanationEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationContains(String value, {bool caseSensitive = true}) {
+  explanationContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'explanation',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'explanation',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationMatches(String pattern, {bool caseSensitive = true}) {
+  explanationMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'explanation',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'explanation',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationIsEmpty() {
+  explanationIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'explanation',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'explanation', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      explanationIsNotEmpty() {
+  explanationIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'explanation',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'explanation', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -1034,64 +1065,72 @@ extension ActivityRecordQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      noveltyScoreEqualTo(
-    double value, {
-    double epsilon = Query.epsilon,
-  }) {
+  noveltyScoreEqualTo(double value, {double epsilon = Query.epsilon}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'noveltyScore',
-        value: value,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'noveltyScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      noveltyScoreGreaterThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'noveltyScore',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      noveltyScoreLessThan(
+  noveltyScoreGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'noveltyScore',
-        value: value,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'noveltyScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      noveltyScoreBetween(
+  noveltyScoreLessThan(
+    double value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'noveltyScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  noveltyScoreBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -1099,65 +1138,71 @@ extension ActivityRecordQueryFilter
     double epsilon = Query.epsilon,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'noveltyScore',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'noveltyScore',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  semanticClusterEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterLessThan(
+  semanticClusterGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterBetween(
+  semanticClusterLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  semanticClusterBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1165,135 +1210,143 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'semanticCluster',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'semanticCluster',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  semanticClusterStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  semanticClusterEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterContains(String value, {bool caseSensitive = true}) {
+  semanticClusterContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'semanticCluster',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'semanticCluster',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterMatches(String pattern, {bool caseSensitive = true}) {
+  semanticClusterMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'semanticCluster',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'semanticCluster',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterIsEmpty() {
+  semanticClusterIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'semanticCluster',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'semanticCluster', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      semanticClusterIsNotEmpty() {
+  semanticClusterIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'semanticCluster',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'semanticCluster', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      similarityScoreEqualTo(
-    double value, {
-    double epsilon = Query.epsilon,
-  }) {
+  similarityScoreEqualTo(double value, {double epsilon = Query.epsilon}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'similarityScore',
-        value: value,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'similarityScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      similarityScoreGreaterThan(
-    double value, {
-    bool include = false,
-    double epsilon = Query.epsilon,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'similarityScore',
-        value: value,
-        epsilon: epsilon,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      similarityScoreLessThan(
+  similarityScoreGreaterThan(
     double value, {
     bool include = false,
     double epsilon = Query.epsilon,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'similarityScore',
-        value: value,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'similarityScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      similarityScoreBetween(
+  similarityScoreLessThan(
+    double value, {
+    bool include = false,
+    double epsilon = Query.epsilon,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'similarityScore',
+          value: value,
+
+          epsilon: epsilon,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  similarityScoreBetween(
     double lower,
     double upper, {
     bool includeLower = true,
@@ -1301,65 +1354,71 @@ extension ActivityRecordQueryFilter
     double epsilon = Query.epsilon,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'similarityScore',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        epsilon: epsilon,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'similarityScore',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+
+          epsilon: epsilon,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  syncStatusEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusLessThan(
+  syncStatusGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusBetween(
+  syncStatusLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  syncStatusBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1367,135 +1426,140 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'syncStatus',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'syncStatus',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  syncStatusStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  syncStatusEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusContains(String value, {bool caseSensitive = true}) {
+  syncStatusContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'syncStatus',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'syncStatus',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusMatches(String pattern, {bool caseSensitive = true}) {
+  syncStatusMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'syncStatus',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'syncStatus',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusIsEmpty() {
+  syncStatusIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'syncStatus',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'syncStatus', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      syncStatusIsNotEmpty() {
+  syncStatusIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'syncStatus',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'syncStatus', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textLessThan(
+  textGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textBetween(
+  textLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
+  textBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1503,140 +1567,141 @@ extension ActivityRecordQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'text',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'text',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  textEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textContains(String value, {bool caseSensitive = true}) {
+  textContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'text',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'text',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textMatches(String pattern, {bool caseSensitive = true}) {
+  textMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'text',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'text',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textIsEmpty() {
+  textIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'text', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      textIsNotEmpty() {
+  textIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'text',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'text', value: ''),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      xpAwardedEqualTo(int value) {
+  xpAwardedEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'xpAwarded',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'xpAwarded', value: value),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      xpAwardedGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  xpAwardedGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'xpAwarded',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'xpAwarded',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      xpAwardedLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  xpAwardedLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'xpAwarded',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'xpAwarded',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterFilterCondition>
-      xpAwardedBetween(
+  xpAwardedBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'xpAwarded',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'xpAwarded',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -1650,14 +1715,14 @@ extension ActivityRecordQueryLinks
 extension ActivityRecordQuerySortBy
     on QueryBuilder<ActivityRecord, ActivityRecord, QSortBy> {
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByActivityId() {
+  sortByActivityId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'activityId', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByActivityIdDesc() {
+  sortByActivityIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'activityId', Sort.desc);
     });
@@ -1670,105 +1735,105 @@ extension ActivityRecordQuerySortBy
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByCreatedAtDesc() {
+  sortByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByEmbeddingHash() {
+  sortByEmbeddingHash() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'embeddingHash', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByEmbeddingHashDesc() {
+  sortByEmbeddingHashDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'embeddingHash', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByEvaluationStatus() {
+  sortByEvaluationStatus() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'evaluationStatus', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByEvaluationStatusDesc() {
+  sortByEvaluationStatusDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'evaluationStatus', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByExplanation() {
+  sortByExplanation() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'explanation', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByExplanationDesc() {
+  sortByExplanationDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'explanation', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByNoveltyScore() {
+  sortByNoveltyScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'noveltyScore', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByNoveltyScoreDesc() {
+  sortByNoveltyScoreDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'noveltyScore', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySemanticCluster() {
+  sortBySemanticCluster() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'semanticCluster', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySemanticClusterDesc() {
+  sortBySemanticClusterDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'semanticCluster', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySimilarityScore() {
+  sortBySimilarityScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'similarityScore', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySimilarityScoreDesc() {
+  sortBySimilarityScoreDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'similarityScore', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySyncStatus() {
+  sortBySyncStatus() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'syncStatus', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortBySyncStatusDesc() {
+  sortBySyncStatusDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'syncStatus', Sort.desc);
     });
@@ -1793,7 +1858,7 @@ extension ActivityRecordQuerySortBy
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      sortByXpAwardedDesc() {
+  sortByXpAwardedDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'xpAwarded', Sort.desc);
     });
@@ -1803,14 +1868,14 @@ extension ActivityRecordQuerySortBy
 extension ActivityRecordQuerySortThenBy
     on QueryBuilder<ActivityRecord, ActivityRecord, QSortThenBy> {
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByActivityId() {
+  thenByActivityId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'activityId', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByActivityIdDesc() {
+  thenByActivityIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'activityId', Sort.desc);
     });
@@ -1823,49 +1888,49 @@ extension ActivityRecordQuerySortThenBy
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByCreatedAtDesc() {
+  thenByCreatedAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'createdAt', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByEmbeddingHash() {
+  thenByEmbeddingHash() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'embeddingHash', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByEmbeddingHashDesc() {
+  thenByEmbeddingHashDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'embeddingHash', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByEvaluationStatus() {
+  thenByEvaluationStatus() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'evaluationStatus', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByEvaluationStatusDesc() {
+  thenByEvaluationStatusDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'evaluationStatus', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByExplanation() {
+  thenByExplanation() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'explanation', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByExplanationDesc() {
+  thenByExplanationDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'explanation', Sort.desc);
     });
@@ -1884,56 +1949,56 @@ extension ActivityRecordQuerySortThenBy
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByNoveltyScore() {
+  thenByNoveltyScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'noveltyScore', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByNoveltyScoreDesc() {
+  thenByNoveltyScoreDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'noveltyScore', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySemanticCluster() {
+  thenBySemanticCluster() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'semanticCluster', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySemanticClusterDesc() {
+  thenBySemanticClusterDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'semanticCluster', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySimilarityScore() {
+  thenBySimilarityScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'similarityScore', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySimilarityScoreDesc() {
+  thenBySimilarityScoreDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'similarityScore', Sort.desc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySyncStatus() {
+  thenBySyncStatus() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'syncStatus', Sort.asc);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenBySyncStatusDesc() {
+  thenBySyncStatusDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'syncStatus', Sort.desc);
     });
@@ -1958,7 +2023,7 @@ extension ActivityRecordQuerySortThenBy
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QAfterSortBy>
-      thenByXpAwardedDesc() {
+  thenByXpAwardedDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'xpAwarded', Sort.desc);
     });
@@ -1967,81 +2032,90 @@ extension ActivityRecordQuerySortThenBy
 
 extension ActivityRecordQueryWhereDistinct
     on QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> {
-  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctByActivityId(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctByActivityId({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'activityId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctByCreatedAt() {
+  distinctByCreatedAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'createdAt');
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctByEmbeddingHash({bool caseSensitive = true}) {
+  distinctByEmbeddingHash({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'embeddingHash',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'embeddingHash',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctByEvaluationStatus({bool caseSensitive = true}) {
+  distinctByEvaluationStatus({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'evaluationStatus',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'evaluationStatus',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
-  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctByExplanation(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
+  distinctByExplanation({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'explanation', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctByNoveltyScore() {
+  distinctByNoveltyScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'noveltyScore');
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctBySemanticCluster({bool caseSensitive = true}) {
+  distinctBySemanticCluster({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'semanticCluster',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'semanticCluster',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctBySimilarityScore() {
+  distinctBySimilarityScore() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'similarityScore');
     });
   }
 
-  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctBySyncStatus(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctBySyncStatus({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'syncStatus', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctByText(
-      {bool caseSensitive = true}) {
+  QueryBuilder<ActivityRecord, ActivityRecord, QDistinct> distinctByText({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'text', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<ActivityRecord, ActivityRecord, QDistinct>
-      distinctByXpAwarded() {
+  distinctByXpAwarded() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'xpAwarded');
     });
@@ -2069,14 +2143,14 @@ extension ActivityRecordQueryProperty
   }
 
   QueryBuilder<ActivityRecord, String, QQueryOperations>
-      embeddingHashProperty() {
+  embeddingHashProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'embeddingHash');
     });
   }
 
   QueryBuilder<ActivityRecord, String, QQueryOperations>
-      evaluationStatusProperty() {
+  evaluationStatusProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'evaluationStatus');
     });
@@ -2089,21 +2163,21 @@ extension ActivityRecordQueryProperty
   }
 
   QueryBuilder<ActivityRecord, double, QQueryOperations>
-      noveltyScoreProperty() {
+  noveltyScoreProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'noveltyScore');
     });
   }
 
   QueryBuilder<ActivityRecord, String, QQueryOperations>
-      semanticClusterProperty() {
+  semanticClusterProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'semanticCluster');
     });
   }
 
   QueryBuilder<ActivityRecord, double, QQueryOperations>
-      similarityScoreProperty() {
+  similarityScoreProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'similarityScore');
     });

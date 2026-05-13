@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 import '../../domain/activity/activity_models.dart';
 import '../activity/activity_controller.dart';
@@ -26,15 +27,41 @@ class StatsScreen extends ConsumerWidget {
               ? const Center(child: Text('Skill growth appears here'))
               : ListView(
                 padding: const EdgeInsets.all(16),
-                children:
-                    totals.entries
-                        .map(
-                          (entry) => ListTile(
-                            title: Text(entry.key.name),
-                            trailing: Text(entry.value.toStringAsFixed(1)),
-                          ),
-                        )
-                        .toList(),
+                children: [
+                  SizedBox(
+                    height: 220,
+                    child: BarChart(
+                      BarChartData(
+                        borderData: FlBorderData(show: false),
+                        gridData: const FlGridData(show: false),
+                        titlesData: const FlTitlesData(show: false),
+                        barGroups:
+                            totals.entries.toList().asMap().entries.map((
+                              indexed,
+                            ) {
+                              return BarChartGroupData(
+                                x: indexed.key,
+                                barRods: [
+                                  BarChartRodData(
+                                    toY: indexed.value.value,
+                                    width: 16,
+                                    color: Theme.of(context).colorScheme.primary,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ],
+                              );
+                            }).toList(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ...totals.entries.map(
+                    (entry) => ListTile(
+                      title: Text(entry.key.name),
+                      trailing: Text(entry.value.toStringAsFixed(1)),
+                    ),
+                  ),
+                ],
               ),
     );
   }

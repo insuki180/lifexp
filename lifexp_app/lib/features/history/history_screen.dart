@@ -24,7 +24,9 @@ class HistoryScreen extends ConsumerWidget {
                   return Card(
                     child: ListTile(
                       title: Text(result.activity.text),
-                      subtitle: Text(result.semanticCluster),
+                      subtitle: Text(
+                        '${result.semanticCluster} · ${result.activity.syncStatus.name}',
+                      ),
                       trailing: Text('+${result.xpAwarded} XP'),
                     ),
                   );

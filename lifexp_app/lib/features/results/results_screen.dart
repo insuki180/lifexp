@@ -33,9 +33,35 @@ class ResultsScreen extends ConsumerWidget {
                     Text(result.explanation),
                     const SizedBox(height: 12),
                     Text('Novelty ${(result.noveltyScore * 100).round()}%'),
+                    if (result.similarityScore > .75)
+                      const Text('Repeated pattern: novelty XP was reduced.'),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Momentum ${_signed(result.momentumDelta)}  |  '
+                      'Energy ${_signed(result.energyDelta)}  |  '
+                      'Entropy ${_signed(result.entropyDelta)}',
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Top stat gains',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    ...result.statDeltas.entries
+                        .where((entry) => entry.value > 0)
+                        .map(
+                          (entry) => Text(
+                            '${entry.key.name}: +${entry.value.toStringAsFixed(1)}',
+                          ),
+                        ),
                   ],
                 ),
       ),
     );
+  }
+
+  String _signed(double value) {
+    final sign = value >= 0 ? '+' : '';
+    return '$sign${value.toStringAsFixed(1)}';
   }
 }

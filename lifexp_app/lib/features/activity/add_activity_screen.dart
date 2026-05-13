@@ -55,6 +55,13 @@ class _AddActivityScreenState extends ConsumerState<AddActivityScreen> {
                           .submit(_controller.text),
               child: Text(state.isLoading ? 'Evaluating...' : 'Evaluate'),
             ),
+            if (state.hasError) ...[
+              const SizedBox(height: 12),
+              Text(
+                'Saved locally, but evaluation needs another try.',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
           ],
         ),
       ),
