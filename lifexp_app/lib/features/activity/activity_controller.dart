@@ -1,10 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/time/clock.dart';
 import '../../domain/activity/activity_models.dart';
-import '../../domain/scoring/xp_engine.dart';
 import '../evaluation/evaluation_pipeline.dart';
-import '../evaluation/fake_evaluation_adapters.dart';
+import '../evaluation/evaluation_providers.dart';
 import '../storage/activity_local_repository.dart';
 
 final activityRepositoryProvider = Provider<ActivityLocalRepository>((ref) {
@@ -17,15 +15,8 @@ final recentActivitiesProvider = StreamProvider<List<ActivityResult>>((ref) {
 
 final activityControllerProvider =
     StateNotifierProvider<ActivityController, AsyncValue<ActivityResult?>>((ref) {
-      final pipeline = EvaluationPipeline(
-        clock: const SystemClock(),
-        embeddingService: FakeEmbeddingService(),
-        semanticEvaluationService: FakeSemanticEvaluationService(),
-        similarityRepository: const FakeSimilarityRepository(),
-        xpEngine: const XpEngine(),
-      );
       return ActivityController(
-        pipeline: pipeline,
+        pipeline: ref.watch(evaluationPipelineProvider),
         repository: ref.watch(activityRepositoryProvider),
       );
     });
